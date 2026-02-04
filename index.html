@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Sohana</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.card{
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(10px);
+  padding:25px;
+  border-radius:20px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  color:#fff;
+  animation:fade .6s;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+button{
+  border:none;
+  padding:10px 22px;
+  border-radius:25px;
+  margin:8px;
+  font-size:15px;
+  cursor:pointer;
+}
+.yes{background:#ff4d6d;color:white}
+.no{background:white;color:#ff4d6d}
+
+.big-heart{
+  font-size:120px;
+  cursor:pointer;
+  animation:pulse 1s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+.small-heart{
+  position:absolute;
+  font-size:22px;
+  animation:fly 1.2s forwards;
+}
+@keyframes fly{
+  to{transform:translate(var(--x),var(--y));opacity:0}
+}
+.name{
+  font-size:34px;
+  color:#ff2f92;
+  margin-top:15px;
+  font-weight:bold;
+}
+.end{
+  margin-top:18px;
+  font-style:italic;
+  opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+<div class="card" id="box"></div>
+
+<script>
+let step = 0;
+const box = document.getElementById("box");
+
+start();
+
+function start(){
+box.innerHTML=`
+<h2>Hi Sohana</h2>
+<p>আমি কিছু কথা বলতে চাই<br>শুনবে?</p>
+<button class="yes" onclick="next()">হ্যাঁ</button>
+<button class="no" onclick="endSad()">না</button>
+`;
+}
+
+function endSad(){
+box.innerHTML=`
+<h1>😔</h1>
+<p>ঠিক আছে…</p>
+`;
+}
+
+function next(){
+step++;
+
+if(step===1){
+box.innerHTML=`
+<p>
+তোমার কথায় একটা আলাদা শান্তি আছে,<br>
+যেটা অজান্তেই মনটা ছুঁয়ে যায়।
+</p>
+<p>আরও আছে… শুনবে?</p>
+<button class="yes" onclick="next()">হ্যাঁ</button>
+<button class="no" onclick="endSad()">না</button>
+`;
+}
+
+else if(step===2){
+box.innerHTML=`
+<p>
+"কিছু মানুষ থাকে,<br>
+যাদের উপস্থিতিতেই মনটা নরম হয়ে যায়…"
+</p>
+<button class="yes" onclick="next()">পরবর্তী</button>
+`;
+}
+
+else if(step===3){
+box.innerHTML=`
+<p style="text-align:left;font-size:14px">
+আজ থেকে প্রায় 4 বছর আগে তোমার সাথে যোগাযোগ হলো।<br><br>
+
+প্রথমে অতটা বুঝতে পারিনি, দিন দিন যত গেলো ততই দুর্বল হয়ে গেলাম।
+কখনও ভাবিনি এভাবে কারোর উপর দুর্বল হয়ে যাব।
+কিন্তু সত্যি বলতে তোমার প্রতি এখন এতটাই দুর্বল হয়ে গেছি
+এর থেকে বের হয়ে যাওয়ার মত ক্ষমতা আমার নেই।<br><br>
+
+আমি জানিনা আমি কতটা তোমার যোগ্য বা
+তোমার সাথে কতটা আমার মানাবে এসব আমি কখনোই বেশি ভাবি না।
+তবে মনে হয় সোহানা আদেও আমাকে পছন্দ করবে কখনও?
+তারপর মুহূর্তেই মনে হয়—
+না বা করলো, ভালবাসতে ক্ষতি কি।<br><br>
+
+সব শেষে আজ কিছু লেখার সাহস করলাম।
+জানিনা এগুলো কতটা পছন্দ করবে,
+কিন্তু অনুরোধ—
+পছন্দ না করলেও অন্তত রেগে যেও না যেন।
+</p>
+<button class="yes" onclick="next()">পরবর্তী</button>
+`;
+}
+
+else if(step===4){
+box.innerHTML=`
+<p>❤️ Press করো</p>
+<div class="big-heart" onclick="burst()">❤️</div>
+<div id="burst"></div>
+`;
+}
+
+else if(step===5){
+box.innerHTML=`
+<p>
+আমি জানি না ভবিষ্যৎ আমাদের কোথায় নিয়ে যাবে,<br>
+কিন্তু আজ এই মুহূর্তে<br>
+আমি শুধু এটুকুই চাই—<br><br>
+
+তুমি যদি কখনও আমার পাশে থাকতে চাও,<br>
+আমি ধীরে ধীরে তোমার হাতটা ধরতে চাই।
+</p>
+
+<p><b>তুমি কি আমাকে সেই সুযোগটা দেবে?</b></p>
+
+<button class="yes" onclick="yes()">হ্যাঁ, ধীরে ধীরে 🤍</button>
+<button class="no" onclick="no()">না, এখানেই থাকুক</button>
+`;
+}
+}
+
+function burst(){
+const b=document.getElementById("burst");
+
+for(let i=0;i<15;i++){
+ let s=document.createElement("div");
+ s.className="small-heart";
+ s.innerText="❤️";
+ s.style.setProperty("--x",(Math.random()*240-120)+"px");
+ s.style.setProperty("--y",(Math.random()*240-120)+"px");
+ b.appendChild(s);
+}
+
+setTimeout(()=>{
+ box.innerHTML+=`<div class="name">Sohana</div>`;
+},800);
+
+setTimeout(()=>{
+ step = 4;
+ next();
+},2500);
+}
+
+function no(){
+box.innerHTML=`
+<p>
+থেকে যাক এক তরফা ভালোবাসা,<br>
+না হয় একাই ভালোবেসে গেলাম।<br><br>
+ভালবাসলে পেতেই হবে<br>
+এমন কোনো কথা নেই।
+</p>
+<b>End</b>
+`;
+}
+
+function yes(){
+box.innerHTML=`
+<h2>🤍</h2>
+<p>
+তাহলে আজ থেকেই কিছু বদলে গেল…<br><br>
+
+আমি প্রতিশ্রুতি দিচ্ছি না<br>
+সবসময় নিখুঁত থাকার,<br>
+কিন্তু চেষ্টা করবো—<br>
+তোমার পাশে সত্যি থাকার।<br><br>
+
+ধীরে ধীরে,<br>
+তোমার হাত ধরেই হাঁটতে চাই।
+</p>
+
+<div class="name">Sohana</div>
+<div class="end">“এই গল্পটা এখান থেকেই শুরু…”</div>
+`;
+}
+</script>
+
+</body>
+</html>
